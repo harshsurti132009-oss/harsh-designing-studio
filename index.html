@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HARSH DESIGNING STUDIO</title>
+  <meta name="description" content="HARSH DESIGNING STUDIO — Logo, Posters, Banners, Social Media Posts, Magazines, Business Cards" />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ffbf00; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+      --maxw:1100px; --radius:12px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071023 0%, #071827 100%);color:#e6eef6;line-height:1.5}
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600}
+    nav a.active{color:var(--accent)}
+    .hero-card{background:var(--card);padding:24px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted)}
+    .cta{display:inline-block;margin-top:14px;padding:10px 16px;background:var(--accent);color:#071827;border-radius:10px;font-weight:700;text-decoration:none}
+    footer{margin-top:36px;padding:18px 0;color:var(--muted);text-align:center}
+    @media (max-width:700px){nav{display:none}.nav-toggle{display:block}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div>
+          <div style="font-weight:800;font-size:20px">HARSH DESIGNING STUDIO</div>
+          <div class="muted" style="font-size:13px">Creativity that speaks</div>
+          <div style="font-size:14px;margin-top:4px;">📞 6355092424 — <a href='https://wa.me/916355092424?text=Hello!%20I%20want%20to%20order%20a%20design.' style='color:#ffbf00;'>Message on WhatsApp</a></div>
+        </div>
+      </div>
+      <nav aria-label="main navigation">
+        <a href="#home" data-page="home" class="active">Home</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#services" data-page="services">Services</a>
+        <a href="#pricing" data-page="pricing">Pricing</a>
+        <a href="#payment" data-page="payment">Payment</a>
+        <a href="#contact" data-page="contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" onclick="toggleNav()">☰</button>
+    </header>
+
+    <main id="content">
+      <section id="home" class="hero-card">
+        <h1>Welcome to HARSH DESIGNING STUDIO</h1>
+        <p class="lead">Logo • Posters • Banners • Social Media • Magazines • Business Cards</p>
+        <p style="font-size:14px;color:#ffbf00;">Trusted Payment Only – Fake UTR or screenshots will not be accepted.</p>
+        <a class="cta" href="#contact">Get a Quote</a>
+      </section>
+
+      <section id="about" class="hero-card about-section" style="margin-top:18px">
+        <h2>About Us</h2>
+        <p class="lead">Hum chote par passionate design studio hain — branding aur visual communication mein expertise. Har design ek kahani batata hai aur har client hamare liye khas hai. HARSH DESIGNING STUDIO mein aapko milta hai creativity, professionalism aur perfection.</p>
+      </section>
+
+      <section id="pricing" class="hero-card" style="margin-top:18px">
+        <h2>Pricing & Membership</h2>
+        <ul>
+          <li>Logo Design — ₹1500</li>
+          <li>Poster — ₹800</li>
+          <li>Banner — ₹1000</li>
+          <li>Social Media Post — ₹600</li>
+          <li>Business Card — ₹700</li>
+          <li>Magazine — ₹1200</li>
+        </ul>
+        <h3>Membership Plans</h3>
+        <ul>
+          <li>1 Month — ₹2000</li>
+          <li>6 Months — ₹9000</li>
+          <li>12 Months — ₹15000</li>
+        </ul>
+      </section>
+
+      <section id="payment" class="hero-card" style="margin-top:18px">
+        <h2>Payment</h2>
+        <label>Select Design Type:</label>
+        <select id="designType">
+          <option value="1500">Logo Design — ₹1500</option>
+          <option value="800">Poster — ₹800</option>
+          <option value="1000">Banner — ₹1000</option>
+          <option value="600">Social Media Post — ₹600</option>
+          <option value="700">Business Card — ₹700</option>
+          <option value="1200">Magazine — ₹1200</option>
+          <option value="2000">Membership (1 Month) — ₹2000</option>
+          <option value="9000">Membership (6 Months) — ₹9000</option>
+          <option value="15000">Membership (12 Months) — ₹15000</option>
+        </select><br/><br/>
+
+        <label>Select Payment Method:</label><br/>
+        <input type="radio" name="method" value="Google Pay"> Google Pay
+        <input type="radio" name="method" value="Paytm"> Paytm
+        <input type="radio" name="method" value="UPI"> UPI<br/><br/>
+
+        <p>Your UPI ID: <strong>6355092424@fam</strong></p>
+        <button onclick="proceedPayment()">Proceed to Pay</button>
+
+        <div id="paymentStep2" style="display:none;margin-top:16px;">
+          <p>Please complete payment of ₹<span id="amount"></span> to <strong>6355092424@fam</strong> and enter your UTR number below:</p>
+          <input type="text" id="utr" placeholder="Enter UTR number" style="padding:6px;border-radius:6px;border:none;width:200px;">
+          <button onclick="confirmUTR()">Confirm Payment</button>
+        </div>
+
+        <div id="success" style="display:none;margin-top:16px;color:#0f0;font-size:18px;font-weight:700;">
+          ✔ Payment Successful! Please send screenshot on <a href="https://wa.me/916355092424?text=Payment%20is%20successful%20and%20screenshot%20attached" target="_blank" style="color:#ffbf00;">WhatsApp</a>.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> HARSH DESIGNING STUDIO · All rights reserved
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+    function toggleNav(){
+      const nav=document.querySelector('nav');nav.style.display=nav.style.display==='block'?'':'block';
+    }
+    function proceedPayment(){
+      const sel=document.getElementById('designType');
+      const amount=sel.value;
+      document.getElementById('amount').innerText=amount;
+      document.getElementById('paymentStep2').style.display='block';
+    }
+    function confirmUTR(){
+      const utr=document.getElementById('utr').value.trim();
+      if(utr.length>=6){
+        document.getElementById('success').style.display='block';
+      }else{
+        alert('Please enter valid UTR number after payment.');
+      }
+    }
+  </script>
+</body>
+</html>
